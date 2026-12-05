@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Fresh Point | Pure veg sweets &amp; snacks in Electronic City, Bangalore</title>
+<meta name="description" content="Pure veg sweets, chaats, snacks, fresh juices and North Indian breakfast in Electronic City, Bangalore. Open 8 AM to 10 PM, every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#4a1520; --saffron:#f2a007; --pista:#dfe9c6; --leaf:#2e6b3a; --ivory:#fffdf7; --ink:#2a1a1a; --rose:#c2475d;
+  --display:'Yatra One',Georgia,serif; --body:'Mukta','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:1.1rem;line-height:1.6;color:var(--ink);background:var(--ivory)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)} h2{font-size:clamp(1.8rem,4vw,2.6rem)} h3{font-size:1.35rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-block;padding:.7em 1.4em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn-primary{background:var(--saffron);color:var(--maroon)} .btn-primary:hover{background:#ffb722}
+.btn-ghost{border-color:var(--ivory);color:var(--ivory)} .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.veg{display:inline-flex;align-items:center;gap:.5em;font-weight:600}
+.veg i{width:18px;height:18px;border:2px solid var(--leaf);display:inline-block;position:relative}
+.veg i::after{content:"";position:absolute;inset:3px;background:var(--leaf);border-radius:50%}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--maroon);color:var(--ivory)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-family:var(--display);font-size:1.4rem;text-decoration:none;color:var(--saffron)}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600} nav a:hover{color:var(--saffron)}
+#menuBtn{display:none;background:none;border:2px solid var(--ivory);color:var(--ivory);border-radius:8px;padding:.3em .8em;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{background:var(--maroon);color:var(--ivory);padding:80px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:repeating-radial-gradient(circle,var(--saffron) 0 14px,transparent 14px 34px);opacity:.18}
+.hero .wrap{position:relative;z-index:1}
+.hero p{max-width:34em;font-size:1.25rem}
+.hero .veg{color:var(--pista);margin-bottom:1rem}
+.hero .veg i{border-color:var(--pista)} .hero .veg i::after{background:var(--pista)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:1.6rem 0}
+#openNow{display:inline-block;background:rgba(255,255,255,.1);border-radius:10px;padding:.5em 1em;font-weight:600}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.facts{background:var(--pista);border-radius:16px;padding:24px}
+.facts dt{font-weight:700;color:var(--leaf)} .facts dd{margin:0 0 .8em}
+
+/* menu */
+.menu{background:var(--pista)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{border:2px solid var(--maroon);background:transparent;color:var(--maroon);border-radius:999px;padding:.4em 1.1em;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--maroon);color:var(--ivory)}
+.panel{display:none} .panel.on{display:block}
+.panel p.lead{margin-top:0;max-width:38em}
+.items{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.items li{background:var(--ivory);border-radius:12px;padding:14px 18px;font-weight:600}
+.note{font-size:.95rem;margin-top:20px}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{aspect-ratio:4/3;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font-family:var(--display);font-size:1.3rem;color:var(--ivory)}
+.t1{background:var(--rose)} .t2{background:var(--leaf)} .t3{background:#b8730a} .t4{background:var(--maroon)}
+
+/* reviews */
+.reviews{background:var(--maroon);color:var(--ivory)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.rev blockquote{margin:0;background:rgba(255,255,255,.08);border-radius:14px;padding:22px}
+.rev cite{display:block;margin-top:.8em;font-style:normal;font-weight:700;color:var(--saffron)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form label{display:block;font-weight:600;margin-top:14px}
+input,textarea{width:100%;padding:.7em;border:2px solid #cdb9a0;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{border-color:var(--maroon)}
+iframe{width:100%;height:320px;border:0;border-radius:14px;margin-top:20px}
+#formMsg{min-height:1.5em;font-weight:600;color:var(--leaf)}
+footer{background:#2a0c13;color:#e9d9cf;padding:28px 0;font-size:.95rem}
+footer a{color:var(--saffron)}
+
+@media (max-width:760px){
+  #menuBtn{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--maroon);padding:12px 20px 20px}
+  nav.open{display:block} nav ul{flex-direction:column;gap:12px}
+  .about,.contact{grid-template-columns:1fr}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Just Fresh Point</a>
+    <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="veg"><i aria-hidden="true"></i> 100% pure vegetarian</span>
+    <h1>Fresh jalebis, hot samosas, and sweets made the traditional way.</h1>
+    <p>Sweets, snacks, chaats and fresh juices in Electronic City, Bangalore. Three outlets, open every day.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://wa.me/919591999002?text=Hi%20Just%20Fresh%20Point%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn btn-ghost" href="#menu">See the menu</a>
+    </div>
+    <span id="openNow">Open daily, 8:00 AM to 10:00 PM</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Pure ingredients, since 2015</h2>
+      <p>Just Fresh Point started in 2015 with one idea: serve delicious food made from pure veg, fresh, good-quality ingredients.</p>
+      <p>Today we serve North Indian sweets, snacks, fast food, chaats, fresh juices, milkshakes and North Indian breakfast from three outlets in Electronic City.</p>
+    </div>
+    <dl class="facts">
+      <dt>Where</dt><dd>12th Cross, Neeladri Road, Electronic City Phase 1, Bangalore 560100</dd>
+      <dt>Hours</dt><dd>Monday to Sunday, 8:00 AM to 10:00 PM</dd>
+      <dt>Phone</dt><dd><a href="tel:+919591999002">+91 95919 99002</a></dd>
+      <dt>Email</dt><dd><a href="mailto:JustFreshPoint@gmail.com">JustFreshPoint@gmail.com</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="wrap">
+    <h2>Our menu</h2>
+    <div class="tabs" role="tablist" aria-label="Menu categories">
+      <button role="tab" aria-selected="true" data-p="p1">Sweets</button>
+      <button role="tab" aria-selected="false" data-p="p2">Snacks &amp; chaats</button>
+      <button role="tab" aria-selected="false" data-p="p3">Fast food</button>
+      <button role="tab" aria-selected="false" data-p="p4">Drinks</button>
+    </div>
+    <div id="p1" class="panel on" role="tabpanel">
+      <p class="lead">Mostly traditional North Indian sweets, including jalebis made with ghee.</p>
+      <ul class="items"><li>Jalebi</li><li>Gulab Jamun</li><li>Rasmalai</li><li>Mathura Pera</li><li>Kaju Special</li><li>Malai Toast</li></ul>
+    </div>
+    <div id="p2" class="panel" role="tabpanel">
+      <p class="lead">A mix of North and South Indian chaats and everyday snacks.</p>
+      <ul class="items"><li>Samosa</li><li>Special Bhel</li><li>Dahi Papdi Chaat</li></ul>
+    </div>
+    <div id="p3" class="panel" role="tabpanel">
+      <p class="lead">Sandwiches and burgers, all vegetarian.</p>
+      <ul class="items"><li>Mayo Veg Sandwich</li><li>Veg Burgers</li></ul>
+    </div>
+    <div id="p4" class="panel" role="tabpanel">
+      <p class="lead">Cold juices and milkshakes, plus hot ginger tea.</p>
+      <ul class="items"><li>Fresh Juices</li><li>Milkshakes</li><li>Ginger Tea</li></ul>
+    </div>
+    <p class="note">This is a sample of what we serve. Message us on WhatsApp for today's full list and prices.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <!-- TODO: replace each .tile with <img src="images/yourphoto.jpg" alt="..."> once the owner approves photos -->
+    <div class="grid">
+      <div class="tile t1">Jalebi</div>
+      <div class="tile t2">Chaats</div>
+      <div class="tile t3">Samosa</div>
+      <div class="tile t4">Gulab Jamun</div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="rev">
+      <blockquote>The dry gulab jamun is the best I have had, and not overly sweet. The shop is neat and clean.<cite>Gautam Nair</cite></blockquote>
+      <blockquote>A good Indian fast food place. The Special Bhel is the best here.<cite>Keerthan Bhat</cite></blockquote>
+      <blockquote>Great variety of sweets. The Dahi Papdi Chaat and Special Bhel were both great.<cite>Rajarshi Das</cite></blockquote>
+      <blockquote>Jalebis made with ghee. Must try: samosa, jalebi, gulab jamun.<cite>Pankaj Pandey</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Order or ask us anything</h2>
+      <p>Fill in the form and it opens WhatsApp with your message ready to send.</p>
+      <form id="f" novalidate>
+        <label for="n">Your name</label>
+        <input id="n" name="n" autocomplete="name" required>
+        <label for="m">Your message or order</label>
+        <textarea id="m" name="m" rows="4" required></textarea>
+        <p id="formMsg" role="status"></p>
+        <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <p>12th Cross, Neeladri Road, Electronic City Phase 1, Bangalore 560100</p>
+      <iframe title="Map showing Just Fresh Point on Neeladri Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15560.127900704383!2d77.6476871!3d12.8412103!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x437335ac0a7b42c3!2sJust%20Fresh%20Point%2C%20Sweets%20%26%20Snacks%2C%20Neeladri%20Road!5e0!3m2!1sen!2sin!4v1587559814775!5m2!1sen!2sin"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Follow us:
+      <a href="https://www.instagram.com/JustFreshPoint/" target="_blank" rel="noopener">Instagram</a>,
+      <a href="https://www.facebook.com/JustFreshPoint" target="_blank" rel="noopener">Facebook</a>,
+      <a href="https://www.twitter.com/JustFreshPoint" target="_blank" rel="noopener">Twitter</a>
+    </p>
+    <p>Student project: a redesign of the Just Fresh Point website, made with the owner's permission. Business details come from the owner.</p>
+  </div>
+</footer>
+
+<script>
+// mobile nav
+var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+// menu tabs
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(t){t.setAttribute('aria-selected','false')});
+  b.setAttribute('aria-selected','true');
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(b.dataset.p).classList.add('on');
+})});
+
+// open/closed status (shop hours are 8 AM to 10 PM, India time)
+(function(){
+  var h=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',hour12:false});
+  var el=document.getElementById('openNow'),hr=parseInt(h,10);
+  el.textContent=(hr>=8&&hr<22)?'Open now, until 10:00 PM':'Closed now, opens at 8:00 AM';
+})();
+
+// contact form -> WhatsApp
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim(),msg=document.getElementById('formMsg');
+  if(!n||!m){msg.style.color='#b00020';msg.textContent='Please enter your name and a message.';return}
+  msg.style.color='';msg.textContent='Opening WhatsApp...';
+  var t='Hi Just Fresh Point, I am '+n+'. '+m;
+  window.open('https://wa.me/919591999002?text='+encodeURIComponent(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
